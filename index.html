@@ -11488,11 +11488,11 @@ function accountLine(){
   const who = ACCT ? (esc(acctName()) + ' <span class="tag" style="font-size:9px">로그인</span>') : '게스트로 플레이 중';
   return '<div class="acct-line">' +
     '<div class="grow"><div class="who">' + who + '</div>' +
-    '<div class="note">' + (ACCT ? '커리어는 이 계정 칸에 저장됩니다' : '로그인하면 감독 랭킹에 기록됩니다') + '</div></div>' +
+    '<div class="note">' + (ACCT ? '커리어는 이 계정 칸에 저장됩니다' : '회원가입하거나 로그인하면 감독 랭킹에 기록됩니다') + '</div></div>' +
     (ACCT
       ? ((guestHasSave() && !slotHasSave() ? '<button class="btn sm gold" data-act="importGuest">커리어 가져오기</button>' : '') +
          '<button class="btn sm ghost" data-act="editManager">감독명</button><button class="btn sm ghost" data-act="logout">로그아웃</button>')
-      : '<button class="btn sm" data-act="askLogin">로그인</button>') +
+      : '<button class="btn sm gold" data-act="askRegister">회원가입</button><button class="btn sm" data-act="askLogin">로그인</button>') +
   '</div>';
 }
 
@@ -14604,7 +14604,7 @@ function rankHtml(){
         '<button class="btn sm ghost" data-act="logout">로그아웃</button>' +
       '</div>'
     : '<div class="who">게스트로 플레이 중</div>' +
-      '<div class="note">로그인하면 감독 랭킹에 기록되고, 커리어가 계정별로 나뉩니다.</div>' +
+      '<div class="note">회원가입하거나 로그인하면 감독 랭킹에 기록되고, 커리어가 계정별로 나뉩니다.</div>' +
       '<div class="row" style="gap:7px;margin-top:10px">' +
         '<button class="btn sm gold grow" data-act="askRegister">회원가입</button>' +
         '<button class="btn sm grow" data-act="askLogin">로그인</button>' +
@@ -14711,7 +14711,11 @@ function loginModal(mode){
       '<div class="field"><label class="lbl">비밀번호</label>' +
         '<input class="search" id="lgPass" type="password" placeholder="4자 이상" autocomplete="current-password"></div>' +
       '<div class="hint">감독명은 랭킹에 표시되는 이름입니다. 로그인 ID는 계정을 여는 데만 씁니다.</div>' +
-      (hasBackend() ? '' : '<div class="hint warn">이 화면에서는 서버에 닿지 않습니다. Pickle 앱에서 열어 주세요.</div>'),
+      (hasBackend() ? '' : '<div class="hint warn">이 화면에서는 서버에 닿지 않습니다. Pickle 앱에서 열어 주세요.</div>') +
+      '<div class="divider"></div>' +
+      (reg
+        ? '<button class="btn sm ghost block" data-act="askLogin">이미 계정이 있으신가요? <b style="color:#FBBF24;margin-left:4px">로그인</b></button>'
+        : '<button class="btn sm ghost block" data-act="askRegister">계정이 없으신가요? <b style="color:#FBBF24;margin-left:4px">회원가입</b></button>'),
     acts: [{t:'취소'}, reg
       ? {t:'가입', cls:'gold', act:'doRegister'}
       : {t:'로그인', cls:'gold', act:'doLogin'}]
